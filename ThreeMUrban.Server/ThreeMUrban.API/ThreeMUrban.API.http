@@ -1,0 +1,6 @@
+@ThreeMUrban.API_HostAddress = http://localhost:5134
+
+# Phase 1 exposes no business endpoints.
+# OpenAPI document (Development): GET {{ThreeMUrban.API_HostAddress}}/openapi/v1.json
+
+###

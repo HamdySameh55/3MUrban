@@ -1,0 +1,108 @@
+# 3MUrban .gitignore — safe publishing. Preserves source, EF Core migrations, project files, docs.
+
+## Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+dist/
+build/
+out/
+coverage/
+*.local
+.vite/
+.turbo/
+
+## .NET
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+project.assets.json
+project.nuget.cache
+*.nupkg
+*.snupkg
+*.csproj.user
+TestResults/
+*.coverage
+*.opencover.xml
+
+## IDE / editor caches (incl. user-specific settings that may contain secrets)
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+## Logs / temp
+logs/
+*.log
+*.tmp
+*.temp
+!logs/.gitkeep
+
+## Local secrets / environment
+.env
+.env.*
+!.env.example
+!.env.template
+*.secrets.json
+*.local.json
+secrets.json
+local.settings.json
+
+## Real appsettings secrets — keep on disk locally, never commit. Use appsettings.template.json.
+appsettings.json
+appsettings.*.json
+!appsettings.template.json
+!appsettings.example.json
+
+## Local databases / backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.bacpac
+*.dacpac
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+## Mock data containing passwords / fake credentials — do not commit
+src/data/mock/users.js
+**/mock/users.js
+
+## Uploads (customer/private + generated runtime uploads); real product images on disk are not deleted
+**/uploads/
+**/wwwroot/images/products/*
+!**/wwwroot/images/products/.gitkeep
+**/customer-uploads/
+**/private/
+
+## Generated deployment artifacts
+publish/
+deploy/
+wwwroot/dist/
+wwwroot/build/
+artifacts/
+
+## Misc
+*.zip
+*.7z
+*.rar
+
+## Safe templates preserved
+!.gitignore
+!appsettings.template.json
+!.env.example
+
+# NOTE: EF Core Migrations under **/Migrations/ (and source project files/docs) are intentionally NOT ignored.

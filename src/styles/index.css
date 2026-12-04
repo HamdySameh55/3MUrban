@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir='rtl'] body {
+    @apply font-arabic;
+  }
+
+  [dir='rtl'] .numeric {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  ::selection {
+    @apply bg-accent/25 text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a58b6a;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-4xl px-5 sm:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-accent-dark hover:shadow-card;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-dark hover:shadow-card;
+  }
+
+  .btn-secondary {
+    @apply btn border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white;
+  }
+
+  .btn-light {
+    @apply btn border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-ink;
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent px-3 py-2 text-muted hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#893d36];
+  }
+
+  .btn-sm {
+    @apply px-4 py-2.5 text-[10px] tracking-[0.12em];
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 disabled:cursor-not-allowed disabled:bg-sand/40;
+  }
+
+  .input-error {
+    @apply border-danger/60 focus:border-danger focus:ring-danger/10;
+  }
+
+  .label {
+    @apply mb-2 block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .select {
+    @apply input appearance-none bg-no-repeat pe-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2377736D' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-size: 12px 8px;
+  }
+
+  [dir='rtl'] .select {
+    background-position: left 1rem center;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line/80 bg-white;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.24em] text-accent;
+  }
+
+  .section-title {
+    @apply text-3xl font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[44px];
+  }
+
+  .display-title {
+    @apply text-4xl font-medium leading-[1.06] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl xl:text-7xl;
+  }
+
+  .muted {
+    @apply text-sm leading-7 text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em];
+  }
+
+  .badge-dark {
+    @apply badge bg-ink text-white;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent-soft text-accent-dark;
+  }
+
+  .badge-light {
+    @apply badge border border-line bg-white/90 text-ink backdrop-blur;
+  }
+
+  .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-sand;
+  }
+
+  .link-underline {
+    @apply relative inline-flex w-fit items-center gap-1.5 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-100 after:bg-current after:transition-transform hover:after:origin-right hover:after:scale-x-0;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,#EEEAE3_0%,#F8F6F2_40%,#EEEAE3_80%)] bg-[length:700px_100%];
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #d6d0c6 transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: #d6d0c6;
+    border-radius: 99px;
+  }
+
+  .divider {
+    @apply h-px w-full bg-line;
+  }
+
+  .page-heading {
+    @apply text-3xl font-medium tracking-[-0.035em] text-ink sm:text-4xl;
+  }
+
+  .admin-card {
+    @apply rounded-2xl border border-line/80 bg-white p-5 shadow-[0_1px_0_rgba(28,28,28,0.02)];
+  }
+
+  .admin-input {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/10;
+  }
+
+  .admin-label {
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .table-header {
+    @apply bg-sand/50 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .table-row {
+    @apply border-b border-line/70 transition-colors hover:bg-canvas/60;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
