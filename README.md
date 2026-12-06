@@ -1,10 +1,10 @@
 # 3MUrban
 
-![3MUrban storefront](storefront.png)
+<img width="1280" height="720" alt="3MUrban storefront screenshot" src="https://github.com/user-attachments/assets/79e4e3f2-5e37-4128-8bcc-c8ff6e1e24ec" />
 
 3MUrban is a full-stack e-commerce application for a men's clothing brand in Egypt: a bilingual (English / Arabic) React storefront backed by an ASP.NET Core 9 Web API. Customers can browse the catalog by category, filter and search products, add items to a cart or wishlist, check out with a shipping method, and track their orders. Staff get an admin back office for products, categories, orders, store settings, shipping methods and homepage content. Authentication is JWT-based, with the token carried in an HTTP-only cookie and a double-submit CSRF token on every mutating request, and authorization is enforced per resource so a customer can only read or change their own cart, wishlist and orders.
 
-Live: <https://3murban.runasp.net>
+Live: 
 
 ## Stack
 
