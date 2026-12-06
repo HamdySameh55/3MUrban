@@ -1,8 +1,10 @@
 # 3MUrban — Project Overview
 
+> **Historical note:** this file is an audit snapshot from the project's scaffold stage, kept for reference. Statements below about the backend being a scaffold, EF Core being unconfigured, or there being no auth describe that earlier state and no longer apply. For the current architecture and how to run the project, see the repository [README](../../README.md).
+
 ## Overall Architecture
 
-3MUrban is a hybrid e-commerce project combining a React + Vite frontend with an ASP.NET Core 9 Web API backend. The frontend is fully built with 26 pages, comprehensive component library, and context-based state management. The backend is currently a skeletal scaffold with only a default weather forecast endpoint — no real API functionality.
+3MUrban is a hybrid e-commerce project combining a React + Vite frontend with an ASP.NET Core 9 Web API backend. The frontend is fully built with 26 pages, comprehensive component library, and context-based state management. The backend has since been implemented as an N-layer ASP.NET Core 9 Web API (Core, Application, Infrastructure, API) with EF Core 9 on SQL Server, JWT bearer authentication with CSRF protection, and four migrations.
 
 ### Technology Stack
 
